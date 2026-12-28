@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Soshida · Product Design Engineer</title>
+    <title>Soshida | Cybersecurity &amp; Security Automation</title><meta name="description" content="Defensive cybersecurity projects, endpoint visibility, and Python security automation by an Electronics and Communication Engineering graduate." /><meta name="theme-color" content="#0B0D12" /><meta property="og:title" content="Soshida | Cybersecurity &amp; Security Automation" /><meta property="og:description" content="Defensive cybersecurity projects, endpoint visibility, and Python security automation." /><meta property="og:type" content="website" /><link rel="canonical" href="https://darshan13302.github.io/soshida-portfolio/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
     <style>
@@ -273,40 +273,78 @@
             .hero-stats { gap: 1.5rem; }
             .stat-number { font-size: 2rem; }
         }
+
+        .skip-link { position:absolute; left:1rem; top:-5rem; z-index:2000; padding:.75rem 1rem; background:#fff; color:#111827; border-radius:.5rem; font-weight:700; }
+        .skip-link:focus { top:1rem; }
+        .nav-container { gap:1rem; }
+        .nav-menu { align-items:center; }
+        .nav-toggle { border:0; background:transparent; color:#F8FAFC; min-width:44px; min-height:44px; align-items:center; justify-content:center; border-radius:10px; }
+        .nav-toggle:focus-visible, .nav-link:focus-visible, a:focus-visible { outline:3px solid #93C5FD; outline-offset:4px; }
+        .section-intro { max-width:760px; margin:-1.5rem auto 2.5rem; color:#CBD5E1; text-align:center; line-height:1.75; }
+        .project-card { height:100%; display:flex; flex-direction:column; cursor:default; }
+        .project-card:hover { transform:translateY(-4px); }
+        .project-card-content { display:flex; flex:1; flex-direction:column; }
+        .project-card-content p { color:#CBD5E1; }
+        .project-card-image { min-height:130px; font-size:3.25rem; }
+        .project-tech { display:flex; flex-wrap:wrap; gap:.45rem; margin:1rem 0; }
+        .project-actions { display:flex; flex-wrap:wrap; gap:.7rem; margin-top:auto; padding-top:.4rem; }
+        .project-actions a { display:inline-flex; min-height:44px; align-items:center; padding:.55rem .9rem; border:1px solid rgba(147,197,253,.35); border-radius:8px; color:#BFDBFE; text-decoration:none; font-weight:650; }
+        .project-actions a:hover { background:rgba(37,99,235,.14); }
+        .project-note { margin-top:.8rem; font-size:.78rem; color:#94A3B8 !important; }
+        .contact-actions { justify-content:center; }
+        @media (max-width:768px) {
+            .nav-container { padding:0 1rem; }
+            .nav-toggle { display:inline-flex; flex-direction:column; gap:5px; z-index:1002; }
+            .nav-menu { top:68px; right:1rem; width:min(82vw,320px); height:auto; max-height:calc(100vh - 84px); overflow-y:auto; padding:1rem; border:1px solid rgba(255,255,255,.12); border-radius:14px; align-items:stretch; gap:.3rem; background:#111827; visibility:hidden; opacity:0; transform:translateY(-8px); pointer-events:none; transition:opacity .2s ease, transform .2s ease, visibility .2s; }
+            .nav-menu.active { right:1rem; visibility:visible; opacity:1; transform:translateY(0); pointer-events:auto; }
+            .nav-link { display:block; padding:.85rem 1rem; font-size:1rem; }
+            .hero { min-height:auto; padding:8rem 1rem 4rem; }
+            .hero h1 { font-size:clamp(2rem,8vw,2.8rem); }
+            .hero p { font-size:1rem; }
+            .hero-stats { flex-wrap:wrap; gap:1.25rem; }
+            .project-grid { grid-template-columns:1fr; }
+            .section-title { font-size:clamp(1.8rem,7vw,2.4rem); }
+            .container { padding:0 1rem; }
+        }
+        @media (prefers-reduced-motion:reduce) {
+            *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+        }
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="#" class="nav-logo">
+            <a href="#home" class="nav-logo" aria-label="Soshida home">
                 <span class="logo-icon">◆</span>
                 <span class="logo-text">SOSHIDA</span>
             </a>
-            <ul class="nav-menu" id="navMenu">
+            <ul class="nav-menu" id="navMenu" aria-label="Primary navigation">
                 <li><a href="#home" class="nav-link active">Home</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
                 <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
-            <div class="nav-toggle" id="navToggle">
-                <span></span><span></span><span></span>
-            </div>
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-controls="navMenu" aria-expanded="false">
+                <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+            </button>
         </div>
     </nav>
 
     <!-- Hero -->
-    <section id="home" class="hero">
+    <main id="main-content">
+    <section id="home" class="hero" aria-labelledby="hero-title">
         <div class="hero-content">
             <div class="hero-badge">
                 <span class="badge-dot"></span>
-                Product Design Engineer
+                Information Security &amp; Cybersecurity
             </div>
-            <h1>
+            <h1 id="hero-title">
                 <span class="gradient">Soshida</span><br>
-                Building the future, one pixel at a time.
+                Building safer systems with practical security tools.
             </h1>
-            <p>AI/ML Engineer · Geospatial Analyst · Full-Stack Developer</p>
+            <p>ECE Graduate · Defensive Security · Endpoint Monitoring &amp; Automation</p>
             <div class="hero-buttons">
                 <a href="#projects" class="btn-primary">View My Work</a>
                 <a href="#contact" class="btn-secondary">Let's Connect</a>
@@ -323,72 +361,109 @@
     <section id="projects" class="projects">
         <div class="container">
             <h2 class="section-title">Featured <span class="gradient">Projects</span></h2>
-            <div class="project-grid">
-                <!-- STT/TTS Project -->
-                <div class="project-card" onclick="window.open('https://github.com/DARSHAN13302/stt-tts-multilingual', '_blank')">
-                    <div class="project-card-image" style="background:linear-gradient(135deg,#7C3AED,#EC4899);">🎙️</div>
-                    <div class="project-card-content">
-                        <span class="project-tag">AI/ML</span>
-                        <h3>Multilingual STT/TTS</h3>
-                        <p>Speech-to-Text & Text-to-Speech with 25+ languages. Dockerized Flask app.</p>
-                        <div class="project-tech">
-                            <span>Python</span><span>Flask</span><span>Docker</span>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- Pixxel Project -->
-                <div class="project-card" onclick="window.open('https://DARSHAN13302.github.io/pixxel-space-portfolio/', '_blank')">
-                    <div class="project-card-image" style="background:linear-gradient(135deg,#2563EB,#7C3AED);">🛰️</div>
+            <p class="section-intro">Selected defensive-security prototypes focused on removable-media visibility and safe text-data handling. Both releases are alpha projects, with scope and validation limits documented.</p>
+            <div class="project-grid">
+                <article class="project-card">
+                    <div class="project-card-image" aria-hidden="true" style="background:linear-gradient(135deg,#173B5E,#2563EB);">⌁</div>
                     <div class="project-card-content">
-                        <span class="project-tag">Space Tech</span>
-                        <h3>Pixxel Space Portfolio</h3>
-                        <p>Space-themed portfolio for Pixxel Image Processing Intern (QA/QC) application.</p>
-                        <div class="project-tech">
-                            <span>HTML</span><span>CSS</span><span>Space Theme</span>
+                        <span class="project-tag">Endpoint Security · Alpha</span>
+                        <h3>USB Sentinel</h3>
+                        <p>Read-only USB-storage inventory, bounded connection monitoring, JSONL event records and simulation-only allow/deny policy evaluation.</p>
+                        <div class="project-tech"><span>Python</span><span>Linux</span><span>Windows CIM</span><span>pytest</span></div>
+                        <div class="project-actions">
+                            <a href="https://github.com/DARSHAN13302/soshida-portfolio/tree/main/projects/usb-device-control-monitoring-framework">Documentation</a>
+                            <a href="https://github.com/DARSHAN13302/soshida-portfolio/blob/main/projects/usb-device-control-monitoring-framework/usb-device-control-monitoring-framework-0.2.0-alpha.zip">Source ZIP</a>
                         </div>
+                        <p class="project-note">v0.2.0-alpha · 7 local tests passed. No OS-level USB blocking or enforcement.</p>
                     </div>
-                </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-card-image" aria-hidden="true" style="background:linear-gradient(135deg,#24324D,#7C3AED);">⇄</div>
+                    <div class="project-card-content">
+                        <span class="project-tag">Security Tooling · Alpha</span>
+                        <h3>Payload Lab</h3>
+                        <p>Reversible UTF-8 text and JSON transformations with versioned envelopes and integrity checks for synthetic test data.</p>
+                        <div class="project-tech"><span>Python</span><span>Encoding</span><span>JSON</span><span>pytest</span></div>
+                        <div class="project-actions">
+                            <a href="https://github.com/DARSHAN13302/soshida-portfolio/tree/main/projects/custom-payload-encoder-obfuscation-framework">Documentation</a>
+                            <a href="https://github.com/DARSHAN13302/soshida-portfolio/blob/main/projects/custom-payload-encoder-obfuscation-framework/custom-payload-encoder-obfuscation-framework-0.1.0-alpha.zip">Source ZIP</a>
+                        </div>
+                        <p class="project-note">v0.1.0-alpha · 16 local tests passed. Text/JSON only; no executable payloads or evasion.</p>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-card-image" aria-hidden="true" style="background:linear-gradient(135deg,#28364B,#475569);">🎙</div>
+                    <div class="project-card-content">
+                        <span class="project-tag">AI / Speech</span>
+                        <h3>Multilingual STT/TTS</h3>
+                        <p>Speech-to-text and text-to-speech project profile. The former public repository link is unavailable, so this card links to the local project summary only.</p>
+                        <div class="project-tech"><span>Python</span><span>Speech</span><span>Flask</span></div>
+                        <div class="project-actions"><a href="projects/stt-tts.html">Project summary</a></div>
+                        <p class="project-note">Public source and hosted demo are not currently verified.</p>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="project-card-image" aria-hidden="true" style="background:linear-gradient(135deg,#164E63,#2563EB);">🛰</div>
+                    <div class="project-card-content">
+                        <span class="project-tag">Geospatial</span>
+                        <h3>Pixxel Space Portfolio</h3>
+                        <p>Space-themed portfolio covering satellite imagery QA/QC and geospatial analysis interests.</p>
+                        <div class="project-tech"><span>HTML</span><span>CSS</span><span>Geospatial</span></div>
+                        <div class="project-actions"><a href="https://DARSHAN13302.github.io/pixxel-space-portfolio/" target="_blank" rel="noopener noreferrer">Open project site</a></div>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="contact">
+    <section id="contact" class="contact" aria-labelledby="contact-title">
         <div class="container">
-            <h2>Let's Build <span class="gradient">Together</span></h2>
-            <p>Have a project in mind? Let's collaborate.</p>
-            <a href="mailto:soshida.design@email.com" class="btn-primary" style="display:inline-block;">Contact Me</a>
+            <h2 id="contact-title">Let's Build <span class="gradient">Together</span></h2>
+            <p>Interested in defensive security, endpoint visibility, or practical automation? Get in touch.</p>
+            <div class="hero-buttons contact-actions">
+                <a href="mailto:soshida.design@email.com" class="btn-primary">Email me</a>
+                <a href="https://github.com/DARSHAN13302" class="btn-secondary" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+            </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p>© 2025 Soshida. Built with ❤️ and ☕</p>
+            <p>© 2026 Soshida. Built with care for secure, usable systems.</p>
         </div>
     </footer>
+    </main>
 
     <script>
         const navToggle = document.getElementById('navToggle');
         const navMenu = document.getElementById('navMenu');
+        function setMenuOpen(open) {
+            navToggle.classList.toggle('active', open);
+            navMenu.classList.toggle('active', open);
+            navToggle.setAttribute('aria-expanded', String(open));
+            navToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        }
         navToggle.addEventListener('click', () => {
-            navToggle.classList.toggle('active');
-            navMenu.classList.toggle('active');
+            setMenuOpen(navToggle.getAttribute('aria-expanded') !== 'true');
         });
-
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+                setMenuOpen(false);
+                navToggle.focus();
+            }
+        });
+        document.addEventListener('click', event => {
+            if (!navMenu.contains(event.target) && !navToggle.contains(event.target)) setMenuOpen(false);
+        });
         window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) navbar.classList.add('scrolled');
-            else navbar.classList.remove('scrolled');
-        });
-
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                navToggle.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
-        });
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        }, { passive: true });
     </script>
 
 </body>
