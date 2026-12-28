@@ -1,0 +1,10 @@
+{
+  "default_action": "deny",
+  "allowed_devices": [
+    {
+      "vendor_id": "0781",
+      "product_id": "5581"
+    }
+  ],
+  "blocked_devices": []
+}
