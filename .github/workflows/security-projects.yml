@@ -37,12 +37,37 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
         include:
-          - project_name: USB Sentinel
+          - python-version: "3.10"
+            project_name: USB Sentinel
             project_path: projects/usb-device-control-monitoring-framework
             cli_command: usb-device-framework
-          - project_name: Payload Lab
+          - python-version: "3.11"
+            project_name: USB Sentinel
+            project_path: projects/usb-device-control-monitoring-framework
+            cli_command: usb-device-framework
+          - python-version: "3.12"
+            project_name: USB Sentinel
+            project_path: projects/usb-device-control-monitoring-framework
+            cli_command: usb-device-framework
+          - python-version: "3.13"
+            project_name: USB Sentinel
+            project_path: projects/usb-device-control-monitoring-framework
+            cli_command: usb-device-framework
+          - python-version: "3.10"
+            project_name: Payload Lab
+            project_path: projects/custom-payload-encoder-obfuscation-framework
+            cli_command: payload-lab
+          - python-version: "3.11"
+            project_name: Payload Lab
+            project_path: projects/custom-payload-encoder-obfuscation-framework
+            cli_command: payload-lab
+          - python-version: "3.12"
+            project_name: Payload Lab
+            project_path: projects/custom-payload-encoder-obfuscation-framework
+            cli_command: payload-lab
+          - python-version: "3.13"
+            project_name: Payload Lab
             project_path: projects/custom-payload-encoder-obfuscation-framework
             cli_command: payload-lab
     steps:
@@ -59,7 +84,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install pytest
-          python -m pip install --no-build-isolation --no-deps -e .
+          python -m pip install -e .
       - name: Run automated tests
         working-directory: ${{ matrix.project_path }}
         run: python -m pytest -q
