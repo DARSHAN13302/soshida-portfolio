@@ -1,4 +1,4 @@
 # SHA-256 release checksums
 
 34e2402e40b982ad12a50fae9323310cf4cb18b3620cd3d2007a29fe50dadf5c  usb-device-control-monitoring-framework-0.2.0-alpha.zip
-fe22d4d3b00d15f0d231832aca5f0d95a806f86f83edb24c89f085dc2e450  custom-payload-encoder-obfuscation-framework-0.1.0-alpha.zip
+fe22d4d3b00d15f0d231832aca5f0d95a806f86f83edb24d04c89f085dc2e450  custom-payload-encoder-obfuscation-framework-0.1.0-alpha.zip
