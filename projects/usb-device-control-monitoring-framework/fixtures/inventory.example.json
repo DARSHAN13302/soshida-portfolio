@@ -1,0 +1,27 @@
+{
+  "generated_at": 0,
+  "devices": [
+    {
+      "device_id": "fixture-usb-001",
+      "vendor_id": "0781",
+      "product_id": "5581",
+      "manufacturer": "Example Vendor",
+      "product": "Sample Storage",
+      "serial_sha256": null,
+      "device_node": "/dev/sdb",
+      "sysfs_path": "/sys/devices/fixture/usb1",
+      "mount_points": ["/media/example"]
+    },
+    {
+      "device_id": "fixture-usb-002",
+      "vendor_id": "abcd",
+      "product_id": "1234",
+      "manufacturer": "Unknown",
+      "product": "Unlisted Storage",
+      "serial_sha256": null,
+      "device_node": "/dev/sdc",
+      "sysfs_path": "/sys/devices/fixture/usb2",
+      "mount_points": []
+    }
+  ]
+}

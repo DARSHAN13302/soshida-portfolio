@@ -1,0 +1,6 @@
+{
+  "fixture_type": "synthetic_security_event",
+  "event": "usb_connected",
+  "device_id": "demo-device-001",
+  "classification": "test-data-only"
+}

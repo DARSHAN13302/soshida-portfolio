@@ -1,32 +1,37 @@
-﻿# ✦ SOSHIDA · Product Design Engineer
+# Soshida — Cybersecurity & Security Automation Portfolio
 
-## 🌐 Live Portfolio
-[View Portfolio](https://DARSHAN13302.github.io/soshida-portfolio/)
+Public portfolio: https://darshan13302.github.io/soshida-portfolio/
 
-## 📊 About
-A modern portfolio showcasing my work as a Product Design Engineer specializing in AI/ML, Geospatial Analysis, and Full-Stack Development.
+This repository hosts a static portfolio and selected project source trees. The current focus is defensive cybersecurity, endpoint visibility, and safe security tooling.
 
-## 🚀 Featured Projects
+## Featured security projects
 
-### 🎙️ Multilingual STT/TTS
-**Speech-to-Text & Text-to-Speech with 25+ languages**
-- Flask API with SpeechRecognition and gTTS
-- Docker containerization
-- CI/CD pipeline with GitHub Actions
-- [GitHub Repository](https://github.com/DARSHAN13302/stt-tts-multilingual)
+### USB Sentinel — USB Device Control & Monitoring Framework
+Read-only USB-storage inventory, bounded connection monitoring, JSONL events, and policy evaluation in simulation-only mode.
 
-### 🛰️ Pixxel Space Portfolio
-**Space-themed portfolio for Pixxel Image Processing Intern (QA/QC)**
-- Satellite imagery QA/QC expertise
-- Geospatial analysis
-- Hyperspectral imaging focus
-- [Live Demo](https://DARSHAN13302.github.io/pixxel-space-portfolio/)
+- Source: [projects/usb-device-control-monitoring-framework](projects/usb-device-control-monitoring-framework/)
+- Documentation: [README](projects/usb-device-control-monitoring-framework/README.md)
+- Release: 0.2.0-alpha
+- Validation: 7 local tests; native Windows and physical USB validation remain pending.
+- Scope: does not disable ports, block file operations, or enforce endpoint policy.
 
-## 🔗 Connect
-- **Email**: soshida.design@email.com
-- **LinkedIn**: linkedin.com/in/soshida
-- **GitHub**: github.com/DARSHAN13302
+### Payload Lab — Custom Payload Encoder & Obfuscation Framework
+Reversible UTF-8 text and JSON transformations, versioned envelopes, and SHA-256 corruption checks for synthetic data fixtures.
 
----
+- Source: [projects/custom-payload-encoder-obfuscation-framework](projects/custom-payload-encoder-obfuscation-framework/)
+- Documentation: [README](projects/custom-payload-encoder-obfuscation-framework/README.md)
+- Release: 0.1.0-alpha
+- Validation: 16 local tests.
+- Scope: text/JSON only; no executable payloads, shellcode generation, code injection, or AV/EDR evasion.
 
-Built with ❤️ and lots of ☕
+## Validation and delivery
+
+Pull requests and pushes to `main` run:
+- Static portfolio metadata, accessibility, link and project-card checks.
+- Both Python test suites across Python 3.10–3.13.
+- Compile and installed CLI smoke checks.
+- Dependabot update checks for Python and GitHub Actions.
+
+The validation statements above describe local prototype tests. CI results are recorded separately in GitHub Actions. Passing tests do not establish a security audit, production readiness, native OS compatibility or formal certification.
+
+See [projects/README.md](projects/README.md) and [release checksums](projects/SHA256SUMS_v3.txt).
