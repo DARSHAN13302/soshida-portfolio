@@ -81,26 +81,6 @@
         .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
         .nav-toggle.active span:nth-child(2) { opacity: 0; }
         .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
-        @media (max-width:768px) {
-            .nav-menu {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 75%;
-                height: 100vh;
-                background: #1E293B;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                gap: 2rem;
-                transition: right 0.4s cubic-bezier(0.4,0,0.2,1);
-                border-left: 1px solid rgba(255,255,255,0.04);
-            }
-            .nav-menu.active { right: 0; }
-            .nav-toggle { display: flex; z-index: 1001; }
-            .nav-link { font-size: 1.2rem; }
-        }
-
         /* Hero */
         .hero {
             min-height: 100vh;
@@ -429,13 +409,14 @@
         </div>
     </section>
 
+    </main>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <p>© 2026 Soshida. Built with care for secure, usable systems.</p>
         </div>
     </footer>
-    </main>
 
     <script>
         const navToggle = document.getElementById('navToggle');
@@ -461,9 +442,32 @@
         document.addEventListener('click', event => {
             if (!navMenu.contains(event.target) && !navToggle.contains(event.target)) setMenuOpen(false);
         });
+        window.addEventListener('resize', () => {
+            if (window.matchMedia('(min-width: 769px)').matches) setMenuOpen(false);
+        }, { passive: true });
+
+        const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+        const sections = navLinks
+            .map(link => document.querySelector(link.getAttribute('href')))
+            .filter(Boolean);
+        function updateActiveNavigation() {
+            const marker = window.scrollY + 120;
+            let activeId = sections[0]?.id || 'home';
+            sections.forEach(section => {
+                if (section.offsetTop <= marker) activeId = section.id;
+            });
+            navLinks.forEach(link => {
+                const active = link.getAttribute('href') === '#' + activeId;
+                link.classList.toggle('active', active);
+                if (active) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            });
+        }
         window.addEventListener('scroll', () => {
             document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+            updateActiveNavigation();
         }, { passive: true });
+        updateActiveNavigation();
     </script>
 
 </body>
