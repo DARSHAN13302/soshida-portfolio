@@ -24,6 +24,17 @@ Reversible UTF-8 text and JSON transformations, versioned envelopes, and SHA-256
 - Validation: 16 local tests.
 - Scope: text/JSON only; no executable payloads, shellcode generation, code injection, or AV/EDR evasion.
 
+## Vision board
+
+### 2027 — Build What the Future Needs
+An interactive, responsive vision board documenting six personal ambitions: global cyber tech entrepreneurship, the ₹10,000 crore company valuation ambition, AI and quantum cyber defence, financial independence, academic and technology mastery, and ethical business leadership with philanthropy.
+
+- Live page: [2027 Vision Board](https://darshan13302.github.io/soshida-portfolio/vision-board/)
+- Source: [vision-board/index.html](vision-board/index.html)
+- Artwork: [vision-board/artwork.svg](vision-board/artwork.svg)
+- Interactions: drag-and-drop, accessible move controls, expandable scene details, shuffle, reset and print-to-PDF.
+- Note: the valuation is an ambitious target, not a forecast or guarantee.
+
 ## Validation and delivery
 
 Pull requests and pushes to `main` run:
